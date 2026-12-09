@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab Exercise 1 – DBS Grade 8, Set 1</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1d2433; --muted:#5c6578;
+    --accent:#2f5bea; --accent-dark:#2347bd;
+    --ok:#1b7f3b; --ok-bg:#e7f6ec; --ok-bd:#8fd3a3;
+    --bad:#b3261e; --bad-bg:#fdecea; --bad-bd:#ef9a94;
+    --line:#e1e5ef;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+    font-size:18px; line-height:1.55;
+    padding-bottom:120px;
+  }
+  header.top{
+    background:#fff; color:var(--ink);
+    border-bottom:1px solid var(--line);
+    padding:22px 16px 16px; text-align:center;
+  }
+  header.top .school{margin:0; font-weight:800; font-size:1.35em}
+  header.top h1{margin:4px 0 2px; font-size:1.25em; text-decoration:underline; font-weight:800}
+  header.top .topic{margin:8px 0 0; font-weight:800}
+  .wrap{max-width:880px; margin:0 auto; padding:0 16px}
+  header.top h1{margin:0 0 4px; font-size:1.55em; line-height:1.3}
+  header.top p{margin:2px 0; opacity:.96}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; margin:16px auto;
+  }
+  h2{margin:0 0 8px; font-size:1.15em; color:var(--accent-dark)}
+  .bank{display:flex; flex-wrap:wrap; gap:8px}
+  .bank span{
+    background:#f4f7ff; border:1px solid #c9d3f7; border-radius:999px;
+    padding:3px 12px; font-weight:650;
+  }
+  .defs{margin:10px 0 0; padding-left:0; list-style:none; color:var(--ink); font-size:1em}
+  .defs li{margin:2px 0}
+  .meta{color:var(--muted); margin:0 0 8px}
+  .q{border-top:1px dashed var(--line); padding:14px 0 12px}
+  .q:first-child{border-top:none; padding-top:4px}
+  .q.correct{background:var(--ok-bg); border-radius:10px; padding-left:10px; padding-right:10px}
+  .q.incorrect{background:var(--bad-bg); border-radius:10px; padding-left:10px; padding-right:10px}
+  .stem{font-size:1.05em}
+  .qnum{font-weight:700; color:var(--accent-dark); margin-right:6px}
+  select.blank{
+    font:inherit; font-size:1em; font-weight:650; color:var(--ink);
+    border:none; border-bottom:2px solid #6b7590; background:#f3f6ff;
+    border-radius:6px 6px 0 0; padding:2px 6px; max-width:100%;
+    vertical-align:baseline;
+  }
+  select.blank:focus{outline:2px solid var(--accent); outline-offset:1px; background:#fff}
+  select.blank:disabled{opacity:1; color:var(--ink)}
+  .fb{display:none; margin-top:8px; font-size:.95em}
+  .q.checked .fb{display:block}
+  .tag{display:inline-block; font-weight:700; border-radius:6px; padding:0 8px; margin-right:8px; border:1.5px solid; background:#fff}
+  .tag.ok{color:var(--ok); border-color:var(--ok-bd)}
+  .tag.bad{color:var(--bad); border-color:var(--bad-bd)}
+  .scorebox{
+    display:none; background:#fff; border:2px solid var(--accent); border-radius:14px;
+    padding:12px 16px; margin:16px auto; font-weight:700; color:var(--accent-dark); font-size:1.25em;
+  }
+  .scorebox.show{display:block}
+  .note{font-weight:500; color:var(--muted); font-size:.82em; margin-top:4px}
+  .bar{
+    position:fixed; left:0; right:0; bottom:0; z-index:20;
+    background:rgba(255,255,255,.97); border-top:1px solid var(--line);
+    box-shadow:0 -2px 8px rgba(20,30,60,.08);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  }
+  .bar .inner{max-width:880px; margin:0 auto; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  .status{font-weight:650; color:var(--muted)}
+  .btns{display:flex; gap:10px; flex-wrap:wrap}
+  button{
+    font:inherit; font-weight:700; border-radius:10px; padding:9px 16px; cursor:pointer; border:2px solid transparent;
+  }
+  button.primary{background:var(--accent); color:#fff}
+  button.secondary{background:#fff; color:var(--accent-dark); border-color:var(--accent)}
+  button:focus-visible{outline:3px solid #f2b705; outline-offset:2px}
+  footer.end{color:var(--muted); font-size:.85em; text-align:center; margin:8px 0 18px}
+  @media (max-width:600px){
+    body{font-size:17px}
+    header.top h1{font-size:1.3em}
+    .bar .status{width:100%; text-align:center}
+    .btns{width:100%}
+    .btns button{flex:1 1 0}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="school">Diocesan Boys’ School</p>
+    <h1>Grade 8 Vocabulary List Exercise 1</h1>
+    <p class="topic">Advertisement</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <ul class="defs" id="defs">
+      <li><b>Contemporary</b> (adj.) – of the present time</li>
+      <li><b>Cutting-edge</b> (adj.) – the most modern stage of development in a process</li>
+      <li><b>Eminent</b> (adj.) – successful, well-known and respected</li>
+      <li><b>Futuristic</b> (adj.) – ahead of the times, advanced</li>
+      <li><b>Generic</b> (adj.) – describing something that is plain, uniform or ordinary</li>
+      <li><b>Impeccable</b> (adj.) – perfect, with no problems or bad parts</li>
+      <li><b>Ingenious</b> (adj.) – clever, original and inventive</li>
+      <li><b>Licensed</b> (adj.) – having an official document that gives you permission to own, do, or use something</li>
+      <li><b>Mass-produced</b> (adj.) – something manufactured in large quantities</li>
+      <li><b>Merchantable</b> (adj.) – in a suitable condition to be sold</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Exercise A</h2>
+    <p class="meta">Fill in the blanks with the words given above.</p>
+    <div id="quiz">
+      <div class="q" data-i="0">
+        <div class="stem"><span class="qnum">1.</span>The new concert hall has a <select class="blank" data-i="0" aria-label="Answer for question 1"><option value="">Choose a word</option><option value="Contemporary">Contemporary</option><option value="Cutting-edge">Cutting-edge</option><option value="Eminent">Eminent</option><option value="Futuristic">Futuristic</option><option value="Generic">Generic</option><option value="Impeccable">Impeccable</option><option value="Ingenious">Ingenious</option><option value="Licensed">Licensed</option><option value="Mass-produced">Mass-produced</option><option value="Merchantable">Merchantable</option></select> design, with a silver roof shaped like a flying saucer and walls that glow blue at night.</div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-i="1">
+        <div class="stem"><span class="qnum">2.</span>Before you take paying customers out in your taxi, you must become a <select class="blank" data-i="1" aria-label="Answer for question 2"><option value="">Choose a word</option><option value="Contemporary">Contemporary</option><option value="Cutting-edge">Cutting-edge</option><option value="Eminent">Eminent</option><option value="Futuristic">Futuristic</option><option value="Generic">Generic</option><option value="Impeccable">Impeccable</option><option value="Ingenious">Ingenious</option><option value="Licensed">Licensed</option><option value="Mass-produced">Mass-produced</option><option value="Merchantable">Merchantable</option></select> taxi driver by passing the government’s taxi test.</div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-i="2">
+        <div class="stem"><span class="qnum">3.</span>The laboratory has just installed a <select class="blank" data-i="2" aria-label="Answer for question 3"><option value="">Choose a word</option><option value="Contemporary">Contemporary</option><option value="Cutting-edge">Cutting-edge</option><option value="Eminent">Eminent</option><option value="Futuristic">Futuristic</option><option value="Generic">Generic</option><option value="Impeccable">Impeccable</option><option value="Ingenious">Ingenious</option><option value="Licensed">Licensed</option><option value="Mass-produced">Mass-produced</option><option value="Merchantable">Merchantable</option></select> microscope that can photograph single atoms, something no microscope could do before.</div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-i="3">
+        <div class="stem"><span class="qnum">4.</span>The supermarket removed the apples with brown spots and soft skin from the shelves, because they were no longer <select class="blank" data-i="3" aria-label="Answer for question 4"><option value="">Choose a word</option><option value="Contemporary">Contemporary</option><option value="Cutting-edge">Cutting-edge</option><option value="Eminent">Eminent</option><option value="Futuristic">Futuristic</option><option value="Generic">Generic</option><option value="Impeccable">Impeccable</option><option value="Ingenious">Ingenious</option><option value="Licensed">Licensed</option><option value="Mass-produced">Mass-produced</option><option value="Merchantable">Merchantable</option></select> and customers would not buy them.</div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-i="4">
+        <div class="stem"><span class="qnum">5.</span>The new exhibition at the museum is called ‘<select class="blank" data-i="4" aria-label="Answer for question 5"><option value="">Choose a word</option><option value="Contemporary">Contemporary</option><option value="Cutting-edge">Cutting-edge</option><option value="Eminent">Eminent</option><option value="Futuristic">Futuristic</option><option value="Generic">Generic</option><option value="Impeccable">Impeccable</option><option value="Ingenious">Ingenious</option><option value="Licensed">Licensed</option><option value="Mass-produced">Mass-produced</option><option value="Merchantable">Merchantable</option></select> Hong Kong’, and it brings together paintings, photos and sculptures made by local artists over the past few years.</div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-i="5">
+        <div class="stem"><span class="qnum">6.</span>The waiter at the five-star restaurant had <select class="blank" data-i="5" aria-label="Answer for question 6"><option value="">Choose a word</option><option value="Contemporary">Contemporary</option><option value="Cutting-edge">Cutting-edge</option><option value="Eminent">Eminent</option><option value="Futuristic">Futuristic</option><option value="Generic">Generic</option><option value="Impeccable">Impeccable</option><option value="Ingenious">Ingenious</option><option value="Licensed">Licensed</option><option value="Mass-produced">Mass-produced</option><option value="Merchantable">Merchantable</option></select> manners: he never interrupted, remembered every guest’s name and cleared each plate at exactly the right moment.</div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-i="6">
+        <div class="stem"><span class="qnum">7.</span>The university invited an <select class="blank" data-i="6" aria-label="Answer for question 7"><option value="">Choose a word</option><option value="Contemporary">Contemporary</option><option value="Cutting-edge">Cutting-edge</option><option value="Eminent">Eminent</option><option value="Futuristic">Futuristic</option><option value="Generic">Generic</option><option value="Impeccable">Impeccable</option><option value="Ingenious">Ingenious</option><option value="Licensed">Licensed</option><option value="Mass-produced">Mass-produced</option><option value="Merchantable">Merchantable</option></select> historian to give the opening lecture, and hundreds of teachers and students queued for hours to hear him speak.</div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-i="7">
+        <div class="stem"><span class="qnum">8.</span>The factory in southern China produces 20,000 teddy bears a day, so almost all the teddy bears in the shop are <select class="blank" data-i="7" aria-label="Answer for question 8"><option value="">Choose a word</option><option value="Contemporary">Contemporary</option><option value="Cutting-edge">Cutting-edge</option><option value="Eminent">Eminent</option><option value="Futuristic">Futuristic</option><option value="Generic">Generic</option><option value="Impeccable">Impeccable</option><option value="Ingenious">Ingenious</option><option value="Licensed">Licensed</option><option value="Mass-produced">Mass-produced</option><option value="Merchantable">Merchantable</option></select>.</div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-i="8">
+        <div class="stem"><span class="qnum">9.</span>The new café tried so hard to look like every other café that reviewers called it <select class="blank" data-i="8" aria-label="Answer for question 9"><option value="">Choose a word</option><option value="Contemporary">Contemporary</option><option value="Cutting-edge">Cutting-edge</option><option value="Eminent">Eminent</option><option value="Futuristic">Futuristic</option><option value="Generic">Generic</option><option value="Impeccable">Impeccable</option><option value="Ingenious">Ingenious</option><option value="Licensed">Licensed</option><option value="Mass-produced">Mass-produced</option><option value="Merchantable">Merchantable</option></select>, with the same white walls, wooden tables and menu of avocado toast.</div>
+        <div class="fb"></div>
+      </div>
+      <div class="q" data-i="9">
+        <div class="stem"><span class="qnum">10.</span>To stop the door from slamming, Grandpa tied a folded towel to the top of the door with a piece of string, and we all admired his <select class="blank" data-i="9" aria-label="Answer for question 10"><option value="">Choose a word</option><option value="Contemporary">Contemporary</option><option value="Cutting-edge">Cutting-edge</option><option value="Eminent">Eminent</option><option value="Futuristic">Futuristic</option><option value="Generic">Generic</option><option value="Impeccable">Impeccable</option><option value="Ingenious">Ingenious</option><option value="Licensed">Licensed</option><option value="Mass-produced">Mass-produced</option><option value="Merchantable">Merchantable</option></select> solution.</div>
+        <div class="fb"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="score" class="scorebox" aria-live="polite"></div>
+
+  <noscript><p class="end">This preview cannot run the page script, so Check answers and Renew will not work here. Open the file in Safari or Chrome to do the exercise.</p></noscript>
+  <footer class="end">This page does not collect any personal data. Your progress on used sentences stays in this browser only.</footer>
+</main>
+
+<div class="bar">
+  <div class="inner">
+    <div class="status" id="status">Test 1</div>
+    <div class="btns">
+      <button type="button" class="primary" id="btnCheck">Check answers</button>
+      <button type="button" class="secondary" id="btnNew">Renew</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"bank": [{"word": "Contemporary", "pos": "adj.", "def": "of the present time"}, {"word": "Cutting-edge", "pos": "adj.", "def": "the most modern stage of development in a process"}, {"word": "Eminent", "pos": "adj.", "def": "successful, well-known and respected"}, {"word": "Futuristic", "pos": "adj.", "def": "ahead of the times, advanced"}, {"word": "Generic", "pos": "adj.", "def": "describing something that is plain, uniform or ordinary"}, {"word": "Impeccable", "pos": "adj.", "def": "perfect, with no problems or bad parts"}, {"word": "Ingenious", "pos": "adj.", "def": "clever, original and inventive"}, {"word": "Licensed", "pos": "adj.", "def": "having an official document that gives you permission to own, do, or use something"}, {"word": "Mass-produced", "pos": "adj.", "def": "something manufactured in large quantities"}, {"word": "Merchantable", "pos": "adj.", "def": "in a suitable condition to be sold"}], "sections": [{"word": "Contemporary", "sentences": [{"id": 1, "text": "The new exhibition at the museum is called ‘______ Hong Kong’, and it brings together paintings, photos and sculptures made by local artists over the past few years."}, {"id": 2, "text": "The composer’s ______ piece uses the sounds of MTR doors, phone notifications and busy street markets to show what living in Hong Kong is like nowadays."}, {"id": 3, "text": "For our drama project, we had to rewrite a fairy tale and set it in ______ Hong Kong, so Cinderella takes the MTR to a party in a shopping mall."}, {"id": 4, "text": "The poet writes about ______ Hong Kong life, describing teenagers who message their friends late at night and queue for bubble tea after school."}, {"id": 5, "text": "The gallery on the top floor shows ______ art from the last ten years, while the basement is full of oil paintings from the nineteenth century."}, {"id": 6, "text": "Our English teacher asked us to compare a Shakespeare play with a ______ novel, so we chose one written by a Hong Kong author in 2024."}, {"id": 7, "text": "The film is set in ______ Hong Kong: the characters take selfies, pay with their phones and order food through delivery apps."}, {"id": 8, "text": "Instead of copying old folk dances, the dance group created a ______ routine based on the street dance styles that teenagers enjoy in Hong Kong today."}, {"id": 9, "text": "The textbook’s chapter on ______ Hong Kong describes how people live, work and travel in the city in the 2020s."}, {"id": 10, "text": "In the writing competition, students had to describe a ______ social problem, so many of them wrote about cyberbullying and screen addiction among teenagers today."}]}, {"word": "Cutting-edge", "sentences": [{"id": 11, "text": "The laboratory has just installed a ______ microscope that can photograph single atoms, something no microscope could do before."}, {"id": 12, "text": "The new cancer centre uses ______ scanning technology that can find tumours months earlier than the scanners in most other hospitals."}, {"id": 13, "text": "Scientists have developed a ______ battery that charges a phone in thirty seconds, beating every battery currently on sale."}, {"id": 14, "text": "The racing team’s ______ wind tunnel lets engineers test car designs on a computer in minutes, while other teams still need days."}, {"id": 15, "text": "Our school’s new language lab has ______ speech-recognition software that corrects students’ pronunciation instantly, unlike the old cassette recorders we used before."}, {"id": 16, "text": "The phone maker’s newest model, which went on sale last week, has a ______ screen that repairs its own scratches within a day."}, {"id": 17, "text": "Surgeons at the hospital now use a ______ robot arm that can operate through a cut smaller than a coin, which older surgical tools cannot do."}, {"id": 18, "text": "The solar company has developed ______ panels that still produce electricity on cloudy days, while ordinary panels stop working without sunshine."}, {"id": 19, "text": "Researchers are testing ______ water filters that can turn seawater into drinking water using far less energy than any filter before them."}, {"id": 20, "text": "The university’s ______ 3D printer can print a whole house in a single day, while other printers can only make small objects."}]}, {"word": "Eminent", "sentences": [{"id": 21, "text": "The university invited an ______ historian to give the opening lecture, and hundreds of teachers and students queued for hours to hear him speak."}, {"id": 22, "text": "Dr Wong is an ______ heart surgeon, and younger doctors from all over Asia travel to Hong Kong to learn from her."}, {"id": 23, "text": "The prize is judged by a panel of ______ writers, each of whom has won major literary awards."}, {"id": 24, "text": "As an ______ economist, Professor Lam is often asked by newspapers and television stations to explain changes in the economy."}, {"id": 25, "text": "The concert featured an ______ violinist who has performed with the world’s top orchestras and has won many international awards."}, {"id": 26, "text": "An ______ scientist gave the keynote speech at the science fair, and the students were thrilled to meet someone they had read about in their textbooks."}, {"id": 27, "text": "The school named its new library after an ______ former teacher whose books on Chinese history are still studied today."}, {"id": 28, "text": "Many ______ lawyers attended the conference, including several who had argued important cases in the highest courts."}, {"id": 29, "text": "The documentary interviews ______ architects from around the world, whose buildings have won famous design awards."}, {"id": 30, "text": "Only an ______ judge with decades of experience in the courts was asked to lead the international law conference."}]}, {"word": "Futuristic", "sentences": [{"id": 31, "text": "The new concert hall has a ______ design, with a silver roof shaped like a flying saucer and walls that glow blue at night."}, {"id": 32, "text": "In the film, people in the year 2150 live in a ______ city where cars fly between towers and robots deliver food to every home."}, {"id": 33, "text": "The fashion designer sent models down the runway in ______ silver suits with glowing helmets, as if they were astronauts from another century."}, {"id": 34, "text": "My little brother drew a ______ bedroom with a bed that floats in the air and a robot that does his homework."}, {"id": 35, "text": "The concept car at the motor show looks ______, as if it came straight out of a science-fiction film, because it has no wheels and is designed to hover above the road."}, {"id": 36, "text": "The theme park’s new ride takes visitors through a ______ space station, where they see holograms of aliens and robots."}, {"id": 37, "text": "The architect showed us a model of a ______ house for the year 2100, which would be built under the sea, with glass tunnels connecting the rooms."}, {"id": 38, "text": "The sci-fi novel describes a ______ school in the year 2200, where students learn from hologram teachers and travel to class in flying pods."}, {"id": 39, "text": "The new sports shoes have a ______ look, with silver lights along the sides that make them seem to come from a science-fiction film."}, {"id": 40, "text": "For the art competition, Jenny painted a ______ Hong Kong in the year 2100, with flying taxis above Victoria Harbour and buildings that reach into the clouds."}]}, {"word": "Generic", "sentences": [{"id": 41, "text": "The new café tried so hard to look like every other café that reviewers called it ______, with the same white walls, wooden tables and menu of avocado toast."}, {"id": 42, "text": "The company wanted a logo that customers would remember, but its simple blue circle was so ______ that people could not tell it apart from hundreds of others."}, {"id": 43, "text": "Mum bought a ______ brand of cornflakes in a yellow box with no famous name on it, which cost half as much as the well-known brand next to it."}, {"id": 44, "text": "My teacher said my introduction was too ______ and could be used for almost any essay: ‘In this essay, I will talk about an important topic.’"}, {"id": 45, "text": "The birthday card had no picture, no colour and no special message, only the words ‘Happy Birthday’ in black letters, so my brother said it looked ______."}, {"id": 46, "text": "The action film had a ______ plot: the hero loses his family, trains hard, fights the villain and saves the city, just like in dozens of other films."}, {"id": 47, "text": "The hotel chain uses the same ______ design in every country, with the same brown carpet and the same picture of flowers above every bed."}, {"id": 48, "text": "The politician gave a ______ answer that said nothing specific and could have been given by anyone in his party."}, {"id": 49, "text": "Instead of writing ‘Dear Miss Chan’, Tom started his letter with a ______ greeting, ‘To whom it may concern’."}, {"id": 50, "text": "The shop sells ______ phone cases with no pictures, patterns or brand names, unlike the colourful cases with cartoon characters."}]}, {"word": "Impeccable", "sentences": [{"id": 51, "text": "The waiter at the five-star restaurant had ______ manners: he never interrupted, remembered every guest’s name and cleared each plate at exactly the right moment."}, {"id": 52, "text": "Kelly got every word right in the spelling test, and her teacher wrote ‘______!’ at the top of her paper."}, {"id": 53, "text": "The pianist played the whole piece without a single wrong note, and the critics praised her ______ technique."}, {"id": 54, "text": "Even after a long day at school, Jason’s white shirt was still ______, without a single crease or mark."}, {"id": 55, "text": "The detective noticed that the suspect’s alibi was ______: every detail matched the CCTV footage and the witnesses’ stories."}, {"id": 56, "text": "The bride’s dress was ______: it fitted her as if it had been made for her and no one else, and there was not a single loose thread."}, {"id": 57, "text": "Our tour guide’s English was ______, and she spoke as clearly and correctly as a native speaker."}, {"id": 58, "text": "The museum guide said the Ming vase was ______, because after five hundred years there was still not a single crack or chip on it."}, {"id": 59, "text": "The goalkeeper gave an ______ performance, saving every shot and not letting in a single goal."}, {"id": 60, "text": "The editor checked the magazine three times and could not find one mistake, so she said the copy was ______."}]}, {"word": "Ingenious", "sentences": [{"id": 61, "text": "To stop the door from slamming, Grandpa tied a folded towel to the top of the door with a piece of string, and we all admired his ______ solution."}, {"id": 62, "text": "The ______ student found a way to keep her phone charged on the camping trip: she connected it to a small windmill made from a plastic bottle."}, {"id": 63, "text": "Grandma had an ______ idea for keeping the kitchen cool in summer: she hung wet towels in front of the open window."}, {"id": 64, "text": "The detective used an ______ trick to catch the thief: he put a thin layer of flour on the floor, so the thief’s footprints showed exactly where he had walked."}, {"id": 65, "text": "The campers made an ______ water filter using sand, charcoal and an empty plastic bottle."}, {"id": 66, "text": "To carry six cups of milk tea at once without spilling them, Ken cut six holes in a cardboard box, and everyone said it was an ______ idea."}, {"id": 67, "text": "The campers kept their drinks cool overnight by burying the bottles in wet sand next to the stream, and our leader praised their ______ idea."}, {"id": 68, "text": "My uncle built an ______ scarecrow with tin cans tied to its arms, so the wind made a noise that frightened the birds away."}, {"id": 69, "text": "To remember the names of all eighteen districts in Hong Kong, Amy made up an ______ song that put them into a story about a journey around the city."}, {"id": 70, "text": "The children built an ______ bridge across the stream using only bamboo sticks and shoelaces."}]}, {"word": "Licensed", "sentences": [{"id": 71, "text": "Before you take paying customers out in your taxi, you must become a ______ taxi driver by passing the government’s taxi test."}, {"id": 72, "text": "The pharmacist is a ______ professional, so she must pass official exams before she is allowed to give out medicine."}, {"id": 73, "text": "The new toy is a ______ product: it has the official Pokémon logo, which the shop can only use because the Pokémon company has given it permission."}, {"id": 74, "text": "Only ______ electricians may install wiring in Hong Kong homes, and they must carry their registration card when they work."}, {"id": 75, "text": "The police closed the bar because its owner was not ______ to sell alcohol."}, {"id": 76, "text": "My cousin is a ______ tour guide, so she is allowed by the Travel Industry Authority to take groups of tourists around Hong Kong."}, {"id": 77, "text": "Before our dog could stay at the pet hotel, the staff asked to see the government document proving that she was ______ and vaccinated against rabies."}, {"id": 78, "text": "The game is an officially ______ product, so it carries the NBA logo on the box with the league’s permission."}, {"id": 79, "text": "You can only work as a ______ nurse in Hong Kong after you have passed the Nursing Council’s examination and received your practising certificate."}, {"id": 80, "text": "The security company only hires ______ guards, who must show the police-issued permit that allows them to work as security guards."}]}, {"word": "Mass-produced", "sentences": [{"id": 81, "text": "The factory in southern China produces 20,000 teddy bears a day, so almost all the teddy bears in the shop are ______."}, {"id": 82, "text": "Handmade chocolates cost much more than ______ ones, because each handmade piece is shaped and decorated by a person."}, {"id": 83, "text": "The pottery class made bowls by hand, but the bowls in the supermarket are ______ by machines in their thousands."}, {"id": 84, "text": "Before factories were built, shoes were made one pair at a time by shoemakers, but today most shoes are ______ on assembly lines."}, {"id": 85, "text": "The company makes over 50,000 ______ plastic bottles every hour, which are then filled with water and sent to shops."}, {"id": 86, "text": "Unlike the one-of-a-kind vase made by the artist, these ______ mugs are made by machines, and thousands of them are sold every month."}, {"id": 87, "text": "The toy factory can produce a million ______ action figures a year, so the price of each one stays low."}, {"id": 88, "text": "Henry Ford made cars affordable for ordinary families when he started building ______ cars on a moving assembly line."}, {"id": 89, "text": "The T-shirts are ______ in a factory that produces 10,000 of them a day, so they are much cheaper than T-shirts sewn by a tailor."}, {"id": 90, "text": "Souvenir shops in Hong Kong sell thousands of ______ key rings shaped like the Star Ferry, all made in the same factory."}]}, {"word": "Merchantable", "sentences": [{"id": 91, "text": "The supermarket removed the apples with brown spots and soft skin from the shelves, because they were no longer ______ and customers would not buy them."}, {"id": 92, "text": "Before the mangoes are sent to the shops to be sold, workers check each one for bruises to make sure it is still ______."}, {"id": 93, "text": "The shipment of toys arrived with broken boxes and missing parts, so the shop owner sent the goods back because they were not ______ and could not be sold."}, {"id": 94, "text": "The baker checked that none of the loaves were burnt or undercooked before putting them on the shelves for sale, to make sure they were ______."}, {"id": 95, "text": "After the flood, the shop owner found that many packets of biscuits were wet and mouldy, so they were no longer ______ and had to be thrown away instead of sold."}, {"id": 96, "text": "The customer took the jacket back to the shop and asked for a refund, because it had a hole in the sleeve and was not ______ when she bought it."}, {"id": 97, "text": "The fish seller only puts fish at the front of the stall if they are fresh and ______; any fish that is not fresh enough to sell is thrown away."}, {"id": 98, "text": "The law requires that goods sold to customers must be of ______ quality, so a shop cannot sell a phone that does not work."}, {"id": 99, "text": "At the egg farm, the eggs were checked under a bright light before they were packed for the shops, and any egg with a crack in its shell was removed because it was not ______."}, {"id": 100, "text": "Before sending the chairs to the furniture shops, the factory inspected every chair for scratches and loose legs, making sure that each one was ______ and ready for customers to buy."}]}]};
+
+const STORE_KEY = 'vocab-ex1-set1-v1';
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return {used:{}, testNo:1, current:null};
+    const s = JSON.parse(raw);
+    return {used: s.used || {}, testNo: s.testNo || 1, current: s.current || null};
+  }catch(e){
+    return {used:{}, testNo:1, current:null};
+  }
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+let state = loadState();
+let round = [];
+let checked = false;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function drawRound(){
+  const picked = [];
+  for (const section of DATA.sections){
+    const usedIds = new Set(state.used[section.word] || []);
+    let pool = section.sentences.filter(s => !usedIds.has(s.id));
+    if (pool.length === 0){
+      // All 10 sentences for this word have been used. Start a new cycle,
+      // but do not immediately repeat the sentence from the previous test.
+      const last = (state.used[section.word] || []).slice(-1)[0];
+      state.used[section.word] = [];
+      pool = section.sentences.filter(s => s.id !== last);
+      if (pool.length === 0) pool = section.sentences.slice();
+    }
+    const choice = pool[Math.floor(Math.random() * pool.length)];
+    if (!state.used[section.word]) state.used[section.word] = [];
+    state.used[section.word].push(choice.id);
+    picked.push({word: section.word, id: choice.id, text: choice.text});
+  }
+  return shuffle(picked);
+}
+
+function renderBank(){
+  const defs = document.getElementById('defs');
+  defs.innerHTML = DATA.bank.map(b =>
+    '<li><b>' + escapeHtml(b.word) + '</b> (' + escapeHtml(b.pos) + ') – ' + escapeHtml(b.def) + '</li>'
+  ).join('');
+}
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function sentenceHtml(text, index){
+  const parts = text.split('______');
+  const opts = ['<option value="">Choose a word</option>']
+    .concat(DATA.bank.map(b => '<option value="' + escapeHtml(b.word) + '">' + escapeHtml(b.word) + '</option>'));
+  const sel = '<select class="blank" data-i="' + index + '" aria-label="Answer for question ' + (index+1) + '">' + opts.join('') + '</select>';
+  return escapeHtml(parts[0]) + sel + escapeHtml(parts.slice(1).join('______'));
+}
+
+function renderRound(){
+  const quiz = document.getElementById('quiz');
+  quiz.innerHTML = round.map((item, i) =>
+    '<div class="q" data-i="' + i + '">' +
+      '<div class="stem"><span class="qnum">' + (i+1) + '.</span>' + sentenceHtml(item.text, i) + '</div>' +
+      '<div class="fb"></div>' +
+    '</div>'
+  ).join('');
+  checked = false;
+  document.getElementById('score').classList.remove('show');
+  document.getElementById('score').innerHTML = '';
+  document.getElementById('status').textContent = 'Test ' + state.testNo;
+}
+
+function checkAnswers(){
+  let correct = 0;
+  round.forEach((item, i) => {
+    const box = document.querySelector('.q[data-i="' + i + '"]');
+    const sel = box.querySelector('select');
+    const ans = sel.value;
+    const ok = ans === item.word;
+    if (ok) correct++;
+    box.classList.remove('correct','incorrect');
+    box.classList.add(ok ? 'correct' : 'incorrect', 'checked');
+    sel.disabled = true;
+    const fb = box.querySelector('.fb');
+    if (ok){
+      fb.innerHTML = '<span class="tag ok">✓ Correct</span>' +
+        '<div><b>Right answer:</b> ' + escapeHtml(item.word) + '</div>';
+    } else {
+      const yours = ans ? escapeHtml(ans) : 'Not answered';
+      fb.innerHTML = '<span class="tag bad">✗ Incorrect</span>' +
+        '<span>Your answer: ' + yours + '</span>' +
+        '<div><b>Right answer:</b> ' + escapeHtml(item.word) + '</div>';
+    }
+  });
+  const score = document.getElementById('score');
+  score.innerHTML = 'Score: ' + correct + ' / 10' +
+    '<div class="note">Each test uses one sentence for each of the 10 words. Renew picks sentences you have not seen yet.</div>';
+  score.classList.add('show');
+  checked = true;
+  document.getElementById('status').textContent = 'Score: ' + correct + ' / 10';
+  score.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function newTest(){
+  state.testNo = (state.testNo || 1) + 1;
+  round = drawRound();
+  state.current = round.map(x => x.id);
+  saveState();
+  renderRound();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function restoreCurrent(){
+  if (!state.current || !Array.isArray(state.current) || state.current.length !== DATA.sections.length) return null;
+  const byId = {};
+  for (const section of DATA.sections){
+    for (const s of section.sentences) byId[s.id] = {word: section.word, id: s.id, text: s.text};
+  }
+  const restored = [];
+  for (const id of state.current){
+    if (!byId[id]) return null;
+    restored.push(byId[id]);
+  }
+  const words = new Set(restored.map(x => x.word));
+  if (words.size !== DATA.sections.length) return null;
+  return restored;
+}
+
+renderBank();
+const restored = restoreCurrent();
+if (restored){
+  round = restored;
+} else {
+  round = drawRound();
+  state.current = round.map(x => x.id);
+  saveState();
+}
+renderRound();
+
+document.getElementById('btnCheck').addEventListener('click', checkAnswers);
+document.getElementById('btnNew').addEventListener('click', newTest);
+
+window.__vocabQuiz = {
+  drawRound,
+  getRound: () => round,
+  getState: () => state,
+  checkAnswers,
+  newTest
+};
+</script>
+</body>
+</html>
